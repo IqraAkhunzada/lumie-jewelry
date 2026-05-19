@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LUMIE | Minimalist Fine Jewelry</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Montserrat', sans-serif;
+            /* Premium Pastel Warm Beige/Alabaster Background instead of stark white */
+            background-color: #F7F4EF; 
+            color: #2A2621;
+            overflow-x: hidden;
+        }
+        
+        /* Premium stylish header font settings */
+        .header-font {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+        }
+        
+        .sub-header-font {
+            font-family: 'Playfair Display', serif;
+            font-weight: 600;
+        }
+
+        /* Seamless layout dynamic visibility systems */
+        .page {
+            display: none;
+            opacity: 0;
+            transform: translateY(12px);
+            transition: opacity 0.4s cubic-bezier(0.25, 1, 0.5, 1), transform 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+        .page.active {
+            display: block;
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Front Page Premium Light Theme Background Asset Placement */
+        .hero-bg {
+            background-image: linear-gradient(rgba(247, 244, 239, 0.35), rgba(247, 244, 239, 0.3)), 
+                              url(https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRUXrZZw-7hFRfgGgs48n-KuICdDRVfkOqTpA&s);
+            background-size: cover;
+            background-position: center;
+        }
+
+        /* Catalog Product Item Background Tint Layer */
+        .product-page-bg {
+            background-image: linear-gradient(rgba(247, 244, 239, 0.94), rgba(247, 244, 239, 0.94)), 
+                              url('https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&q=80&w=1200');
+            background-size: cover;
+            background-attachment: fixed;
+            background-position: center;
+        }
+
+        /* Specialized Rose-Gold Glitter Shimmer Interactivity */
+        @keyframes glitterAnimation {
+            0% { transform: scale(1); filter: drop-shadow(0 0 0px rgba(212,143,123,0)); }
+            30% { transform: scale(1.35); filter: drop-shadow(0 0 14px rgba(212,143,123,0.95)) brightness(1.2); }
+            60% { transform: scale(0.9); }
+            100% { transform: scale(1); filter: drop-shadow(0 0 3px rgba(212,143,123,0.5)); }
+        }
+        .glitter-active {
+            animation: glitterAnimation 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+            color: #D48F7B !important; /* Elegant Pastel Rose Gold Tone */
+        }
+
+        .drawer-slide {
+            transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between antialiased">
+
+    <nav class="fixed top-0 left-0 w-full bg-[#F7F4EF]/90 backdrop-blur-md z-40 border-b border-[#E8E2D5] shadow-xs">
+        <div class="max-w-7xl mx-auto px-4 sm:px-8 py-5 flex justify-between items-center">
+            
+            <button onclick="toggleAppDrawer('mobile-menu')" class="md:hidden text-[#4A433A] hover:text-[#D48F7B] transition p-1">
+                <i class="fa-solid fa-bars-staggered text-xl"></i>
+            </button>
+
+            <a href="#" onclick="showAppPage('home')" class="flex items-center space-x-2 group">
+                <svg class="w-6 h-6 text-[#D48F7B] transform group-hover:rotate-45 transition-transform duration-700" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <rect x="6" y="6" width="12" height="12" transform="rotate(45 12 12)" />
+                    <circle cx="12" cy="12" r="2.5" />
+                </svg>
+                <span class="header-font text-2xl sm:text-3xl font-bold tracking-[0.2em] text-[#2A2621] transition-colors duration-300 group-hover:text-[#D48F7B]">LUMIE</span>
+            </a>
+            
+            <div class="hidden md:flex space-x-10 text-xs tracking-[0.25em] uppercase font-bold text-[#4A433A]">
+                <a href="#" onclick="showAppPage('home')" class="hover:text-[#D48F7B] transition duration-200">Home</a>
+                <a href="#" onclick="showAppPage('shop1')" class="hover:text-[#D48F7B] transition duration-200">Collection I</a>
+                <a href="#" onclick="showAppPage('shop2')" class="hover:text-[#D48F7B] transition duration-200">Collection II</a>
+                <a href="#" onclick="showAppPage('contact')" class="hover:text-[#D48F7B] transition duration-200">Contact</a>
+            </div>
+
+            <div class="flex space-x-6 items-center text-[#4A433A]">
+                <button onclick="toggleAppDrawer('wishlist-modal')" class="relative hover:text-[#D48F7B] transition p-1">
+                    <i class="fa-regular fa-heart text-xl"></i>
+                    <span id="wishlist-count" class="absolute -top-1 -right-1 bg-[#D48F7B] text-white font-sans text-[10px] w-4 h-4 rounded-full flex items-center justify-center font-bold hidden">0</span>
+                </button>
+                <button onclick="toggleAppDrawer('cart-modal')" class="relative hover:text-[#D48F7B] transition p-1">
+                    <i class="fa-solid fa-bag-shopping text-xl"></i>
+                    <span id="cart-count" class="absolute -top-1 -right-1 bg-[#4A433A] text-white font-sans text-[10px] w-4 h-4 rounded-full flex items-center justify-center font-bold hidden">0</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <div id="mobile-menu" class="fixed inset-0 z-50 bg-black/40 backdrop-blur-xs hidden opacity-0 transition-opacity duration-300">
+        <div class="drawer-slide fixed top-0 left-0 h-full w-72 bg-[#F7F4EF] p-6 shadow-2xl transform -translate-x-full flex flex-col justify-between">
+            <div>
+                <div class="flex justify-between items-center mb-12">
+                    <span class="header-font text-2xl tracking-[0.15em] text-[#2A2621]">LUMIE</span>
+                    <button onclick="toggleAppDrawer('mobile-menu')" class="text-gray-400 hover:text-black"><i class="fa-solid fa-xmark text-xl"></i></button>
+                </div>
+                <div class="flex flex-col space-y-6 text-sm uppercase tracking-[0.2em] font-bold text-[#4A433A]">
+                    <a href="#" onclick="showAppPage('home'); toggleAppDrawer('mobile-menu')" class="py-2 border-b border-[#E8E2D5] hover:text-[#D48F7B]">Home</a>
+                    <a href="#" onclick="showAppPage('shop1'); toggleAppDrawer('mobile-menu')" class="py-2 border-b border-[#E8E2D5] hover:text-[#D48F7B]">Collection I (Silver)</a>
+                    <a href="#" onclick="showAppPage('shop2'); toggleAppDrawer('mobile-menu')" class="py-2 border-b border-[#E8E2D5] hover:text-[#D48F7B]">Collection II (Pearl)</a>
+                    <a href="#" onclick="showAppPage('contact'); toggleAppDrawer('mobile-menu')" class="py-2 border-b border-[#E8E2D5] hover:text-[#D48F7B]">Contact</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <main class="flex-grow pt-20">
+
+        <section id="home" class="page active hero-bg h-[90vh] flex flex-col justify-center items-center text-center px-6">
+            <h1 class="text-6xl md:text-9xl font-bold tracking-[0.25em] text-gray-900 mb-6 uppercase drop-shadow-xs header-font">LUMIE</h1>
+            <p class="text-lg md:text-2xl italic text-gray-900 font-bold tracking-widest max-w-xl mb-6 sub-header-font">
+                "Subtle Elegance. Timeless Grace."
+            </p>
+            <div class="w-16 h-[2px] bg-[#D48F7B] mb-8"></div>
+            <p class="text-xs md:text-sm uppercase tracking-[0.3em] text-gray-800 max-w-lg mb-10 leading-relaxed font-bold">
+                An expression of pure luminescence and organic fine luxury. Artfully hand-crafted precious metal line structures made for daily statement profiles.
+            </p>
+            <button onclick="showAppPage('shop1')" class="bg-[#2A2621] text-white font-bold text-xs uppercase tracking-[0.25em] px-12 py-4 hover:bg-[#D48F7B] transition-all duration-300 shadow-md">
+                Shop Now
+            </button>
+        </section>
+
+        <section id="shop1" class="page product-page-bg py-20 px-4 sm:px-8 min-h-screen">
+            <div class="max-w-5xl mx-auto">
+                <div class="text-center mb-16">
+                    <h2 class="text-4xl md:text-5xl font-bold tracking-wide text-gray-900 mb-4 header-font">The Silver & Solid Diamond Series</h2>
+                    <p class="text-sm md:text-base text-gray-800 tracking-wider font-bold font-sans">Stylish weightless structures designed elegantly as a bold luxury accent.</p>
+                </div>
+                
+                <div class="grid grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-10" id="grid-shop1">
+                    </div>
+                
+                <div class="flex justify-center mt-16">
+                    <button onclick="showAppPage('shop2')" class="bg-[#2A2621] text-white font-bold px-12 py-4 text-xs uppercase tracking-[0.25em] hover:bg-[#D48F7B] transition-all duration-300 shadow-md">
+                        Next Collection <i class="fa-solid fa-arrow-right-long ml-3"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <section id="shop2" class="page product-page-bg py-20 px-4 sm:px-8 min-h-screen">
+            <div class="max-w-5xl mx-auto">
+                <div class="text-center mb-16">
+                    <h2 class="text-4xl md:text-5xl font-bold tracking-wide text-gray-900 mb-4 header-font">The Luminous Pearl & Fine Locket Edit</h2>
+                    <p class="text-sm md:text-base text-gray-800 tracking-wider font-bold font-sans">Premium organic curves curated with meticulous attention for everyday distinction.</p>
+                </div>
+                
+                <div class="grid grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-10" id="grid-shop2">
+                    </div>
+                
+                <div class="flex justify-center mt-16">
+                    <button onclick="showAppPage('shop1')" class="border-2 border-[#2A2621] text-[#2A2621] font-bold px-12 py-4 text-xs uppercase tracking-[0.25em] hover:bg-[#2A2621] hover:text-white transition-all duration-300">
+                        <i class="fa-solid fa-arrow-left-long mr-3"></i> Previous Collection
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" class="page py-20 px-6 bg-[#FAF8F5]">
+            <div class="max-w-2xl mx-auto">
+                <div class="text-center mb-16">
+                    <h2 class="text-4xl font-bold tracking-wide text-gray-900 mb-3 header-font">The Client Concierge</h2>
+                    <p class="text-xs text-gray-600 uppercase tracking-[0.2em] font-bold">Inquire regarding custom sizing, private appointments, or shipping assistance</p>
+                </div>
+                <form onsubmit="event.preventDefault(); alert('Your message was successfully routed to a design concierge manager.');" class="space-y-8">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-8">
+                        <div>
+                            <label class="block text-xs uppercase tracking-wider text-gray-700 mb-2 font-bold">Your Name</label>
+                            <input type="text" required class="w-full border-b-2 border-[#E8E2D5] py-3 focus:outline-none focus:border-[#D48F7B] bg-transparent text-sm font-bold tracking-wide transition-colors">
+                        </div>
+                        <div>
+                            <label class="block text-xs uppercase tracking-wider text-gray-700 mb-2 font-bold">Email Address</label>
+                            <input type="email" required class="w-full border-b-2 border-[#E8E2D5] py-3 focus:outline-none focus:border-[#D48F7B] bg-transparent text-sm font-bold tracking-wide transition-colors">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-xs uppercase tracking-wider text-gray-700 mb-2 font-bold">Message Details</label>
+                        <textarea rows="4" required class="w-full border-b-2 border-[#E8E2D5] py-3 focus:outline-none focus:border-[#D48F7B] bg-transparent text-sm font-bold tracking-wide transition-colors"></textarea>
+                    </div>
+                    <button type="submit" class="w-full bg-[#2A2621] text-white font-bold py-4 text-xs uppercase tracking-[0.25em] hover:bg-[#D48F7B] transition-all duration-300 shadow-md">
+                        Send Message
+                    </button>
+                </form>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-[#FAF8F5] border-t border-[#E8E2D5] py-10 text-center text-[11px] tracking-[0.3em] text-gray-600 font-bold uppercase">
+        © 2026 LUMIE Fine Jewelry Atelier. All Rights Reserved.
+    </footer>
+
+    <div id="wishlist-modal" class="fixed inset-0 z-50 bg-black/40 backdrop-blur-xs hidden opacity-0 transition-opacity duration-300" onclick="handleDrawerContainerClick(event, 'wishlist-modal')">
+        <div class="drawer-slide fixed top-0 right-0 h-full w-full max-w-md bg-[#FDFDFD] p-6 shadow-2xl transform translate-x-full flex flex-col justify-between">
+            <div>
+                <div class="flex justify-between items-center border-b border-gray-200 pb-4 mb-6">
+                    <h3 class="text-lg font-bold tracking-wider uppercase text-gray-900 header-font">Your Curated Wishlist</h3>
+                    <button onclick="toggleAppDrawer('wishlist-modal')" class="text-gray-400 hover:text-black"><i class="fa-solid fa-xmark text-xl"></i></button>
+                </div>
+                <div id="wishlist-items-container" class="space-y-4 max-h-[70vh] overflow-y-auto pr-1">
+                    <p class="text-gray-400 text-xs tracking-wider text-center py-12">Your selection is empty.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="cart-modal" class="fixed inset-0 z-50 bg-black/40 backdrop-blur-xs hidden opacity-0 transition-opacity duration-300" onclick="handleDrawerContainerClick(event, 'cart-modal')">
+        <div class="drawer-slide fixed top-0 right-0 h-full w-full max-w-md bg-[#FDFDFD] p-6 shadow-2xl transform translate-x-full flex flex-col justify-between">
+            <div>
+                <div class="flex justify-between items-center border-b border-gray-200 pb-4 mb-6">
+                    <h3 class="text-lg font-bold tracking-wider uppercase text-gray-900 header-font">Your Shopping Bag</h3>
+                    <button onclick="toggleAppDrawer('cart-modal')" class="text-gray-400 hover:text-black"><i class="fa-solid fa-xmark text-xl"></i></button>
+                </div>
+                <div id="cart-items-container" class="space-y-4 max-h-[60vh] overflow-y-auto pr-1">
+                    <p class="text-gray-400 text-xs tracking-wider text-center py-12">Your shopping bag is empty.</p>
+                </div>
+            </div>
+            <div class="border-t border-gray-200 pt-5 mt-4">
+                <div class="flex justify-between text-xs uppercase tracking-widest mb-5 font-bold text-gray-700">
+                    <span>Subtotal Total Amount</span>
+                    <span id="cart-total-price" class="font-bold text-base text-gray-900">$0.00</span>
+                </div>
+                <button onclick="alert('Proceeding to premium checkout interface...')" class="w-full bg-[#2A2621] text-white font-bold py-4 text-xs uppercase tracking-[0.25em] hover:bg-[#D48F7B] transition-all duration-300 shadow-md">
+                    Checkout Securely
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // PREMIUM OBJECTS ARCHITECTURE WITH STYLISH JEWELRY NAMES
+        const shop1Products = [
+            { id: 1, name: "Minimalist Diamond Ring", price: 340, img: "https://i.etsystatic.com/32176287/r/il/ee3300/4735334080/il_1080xN.4735334080_epep.jpg", hoverImg: "https://i.etsystatic.com/38857729/r/il/04933d/4938043446/il_fullxfull.4938043446_6kps.jpg" },
+            { id: 2, name: "Sleek Sterling Silver Ear Studs", price: 85, img: "https://images-static.nykaa.com/media/catalog/product/0/5/054a73ePF30E02C_1.jpg?tr=w-500", hoverImg: "https://m.media-amazon.com/images/I/61lmOioFF-L._AC_UY1000_.jpg" },
+            { id: 3, name: "Elegant Petite Diamond Necklace", price: 420, img: "https://gearjewellers.ie/cdn/shop/files/mae-0-33ct-diamond-necklace-18ct-white-gold-gear-jewellers-dublin-372.jpg?v=1756911510", hoverImg: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSKbV0Wtssxb2-Ex_aGvdaQwJlxiUUx5eaRSg&s" },
+            { id: 4, name: "Dainty Silver Chain Anklet", price: 125, img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQpXvsGZzIGbcYPGL4clAKcZyKSjT0ZLAkR4Q&s", hoverImg: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTu9ODSMVxCcC34c6l_CClRr2JcRI1m7naiQA&s" },
+            { id: 5, name: "Slim Silver Hand Bracelet", price: 145, img: "https://www.jewelili.com/cdn/shop/products/41414_2_0949a671-0fe7-458d-83dd-e62e366ebe36_2400x.jpg?v=1755506157", hoverImg: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT7UBogPtLxzZN6hxsUYF1h63jylWIgx_aQdw&s" },
+            { id: 6, name: "Structured Geometric Silver Cuff", price: 190, img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSofAYpvKposhS9XnwH6OUVmO3ICSIp1y_iqQ&s",  hoverImg: "https://i.etsystatic.com/5658809/r/il/9bfd3b/1188986427/il_570xN.1188986427_pzbi.jpg" },
+            { id: 7, name: "Fine Diamond Accent Huggies", price: 260, img: "https://i.etsystatic.com/27142472/r/il/ee4db8/4918325042/il_570xN.4918325042_8yeq.jpg", hoverImg: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQpj1goK0aiiWxLJEy4akwrDvH7scGCd6gvfw&s" },
+            { id: 8, name: "Solitaire Princess Cut Locket", price: 480, img: "https://mollyjewelryus.com/wp-content/uploads/2026/04/Princess-Cut-Lab-Diamond-Solitaire-V-Bale-Pendant-Necklace-8.jpg", hoverImg: "https://mollyjewelryus.com/wp-content/uploads/2026/04/Princess-Cut-Lab-Diamond-Solitaire-V-Bale-Pendant-Necklace-5.jpg" }
+        ];
+
+        const shop2Products = [
+            { id: 9, name: "Baroque Freshwater Pearl Earrings", price: 175, img: "https://www.linjer.co/cdn/shop/files/keira-30-twisted-baroque-huggies-pearl-14k-still-77-cropped-2_1296x.jpg?v=1721290223", hoverImg: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSAC1g-2wk0oGtvj_SpOmrNyT7a1lZojVAslA&s" },
+            { id: 10, name: "Classic Pearl Accent Choker", price: 215, img: "https://m.media-amazon.com/images/I/71glArEx6WL._AC_UY350_.jpg", hoverImg: "https://m.media-amazon.com/images/I/71vxsskEH8L._AC_UY350_.jpg" },
+            { id: 11, name: "Minimalist Fine Pearl Ring", price: 135, img: "https://caitlynminimalist.com/cdn/shop/files/CM1_9806-Edit.jpg?v=1746814236&width=3840", hoverImg: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSWkBsdooHtc8nvcVXJdOOXkovwrt588V-y9w&s" },
+            { id: 12, name: "Luminous Heirloom Portrait Locket", price: 295, img: "https://everydayheirloomco.com/cdn/shop/files/EloiseLocket_shadowedit_600x.jpg?v=1704742251", hoverImg: "https://i.pinimg.com/236x/6d/79/a4/6d79a44a7f74cf5c4eb5ae35d26627e2.jpg" },
+            { id: 13, name: "Delicate Pearl Drop Threaders", price: 160, img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTe8bY2HLIMbE5hUoWuPy4loOk4Olf5hO7nhg&s", hoverImg: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSDfovg-jS8Copxrqr_2wC2aoXp_Vxikn-Q8A&s" },
+            { id: 14, name: "Petite Sterling Silver Bangle", price: 110, img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRra7lukqI-ojE7i4GlgaP6AAguUMG2JpAUvw&s", hoverImg: "https://img.joomcdn.net/724373462f769f5894e06008e07680563a6c1aaf_1024_1024.jpeg" },
+            { id: 15, name: "Organic Shape Pearl Hand Bracelet", price: 185, img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR_ygCon4bxvlFc8ddM2CqNSZN1myP4zQZwrQ&s", hoverImg: "https://i.etsystatic.com/43141516/r/il/f8decb/6318526756/il_1080xN.6318526756_ompc.jpg" },
+            { id: 16, name: "Delicate Geometric Chevron Ring", price: 95, img: "https://images.unsplash.com/photo-1589674781759-c21c37956a44?auto=format&fit=crop&q=80&w=400", hoverImg: "https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&q=80&w=400" }
+        ];
+
+        let wishlist = [];
+        let cart = [];
+
+        // NAVIGATION PAGE HUB
+        function showAppPage(pageId) {
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+                page.style.display = 'none';
+            });
+            const targetedEl = document.getElementById(pageId);
+            targetedEl.style.display = 'block';
+            setTimeout(() => { targetedEl.classList.add('active'); }, 50);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // DRAWER CONTROLLER
+        function toggleAppDrawer(id) {
+            const wrap = document.getElementById(id);
+            const bodyDrawer = wrap.querySelector('.drawer-slide');
+            
+            if (wrap.classList.contains('hidden')) {
+                wrap.classList.remove('hidden');
+                setTimeout(() => {
+                    wrap.classList.remove('opacity-0');
+                    if (bodyDrawer.classList.contains('-translate-x-full')) bodyDrawer.classList.remove('-translate-x-full');
+                    if (bodyDrawer.classList.contains('translate-x-full')) bodyDrawer.classList.remove('translate-x-full');
+                }, 20);
+            } else {
+                wrap.classList.add('opacity-0');
+                if (id === 'mobile-menu') bodyDrawer.classList.add('-translate-x-full');
+                else bodyDrawer.classList.add('translate-x-full');
+                setTimeout(() => { wrap.classList.add('hidden'); }, 300);
+            }
+        }
+
+        function handleDrawerContainerClick(e, id) {
+            if (e.target.id === id) { toggleAppDrawer(id); }
+        }
+
+        // DYNAMIC CARD GENERATOR (Warm Ivory Cards with Elegant Pastel Accents)
+        function generateProductCardHTML(product) {
+            const activeWish = wishlist.some(item => item.id === product.id);
+            const heartFillColor = activeWish ? 'text-[#D48F7B]' : 'text-gray-300';
+            const heartIconStroke = activeWish ? 'fa-solid' : 'fa-regular';
+
+            return `
+                <div class="bg-[#FAF8F5] p-3 sm:p-5 border border-[#E8E2D5] shadow-xs hover:shadow-lg transition-all duration-300 relative group flex flex-col justify-between rounded-sm">
+                    <div>
+                        <div class="overflow-hidden mb-4 relative bg-gray-50 aspect-[4/5] rounded-xs">
+                            <img src="${product.img}" alt="${product.name}" class="w-full h-full object-cover main-img transition-opacity duration-500 absolute inset-0 group-hover:opacity-0">
+                            <img src="${product.hoverImg}" alt="${product.name}" class="w-full h-full object-cover hover-img opacity-0 transition-opacity duration-500 absolute inset-0 group-hover:opacity-100 transform scale-102">
+                            
+                            <button onclick="handleWishlistProcess(this, ${product.id}, '${product.name}', ${product.price}, '${product.img}')" class="absolute top-3 right-3 bg-white/95 p-2.5 rounded-full shadow-xs text-gray-400 hover:text-black transition-all z-10">
+                                <i class="${heartIconStroke} fa-heart ${heartFillColor} text-sm sm:text-base transition-transform"></i>
+                            </button>
+                        </div>
+                        <h3 class="font-bold text-xs sm:text-sm tracking-wide text-[#2A2621] mb-1.5 h-11 overflow-hidden leading-snug">${product.name}</h3>
+                        <p class="text-xs sm:text-sm font-bold text-[#7A7062] mb-4">$${product.price.toFixed(2)}</p>
+                    </div>
+                    <button onclick="handleCartProcess(${product.id}, '${product.name}', ${product.price}, '${product.img}')" class="w-full text-center border-2 border-[#2A2621] text-[10px] sm:text-xs py-2.5 uppercase tracking-widest font-bold hover:bg-[#2A2621] hover:text-white transition-all duration-300 bg-white">
+                        Add To Bag
+                    </button>
+                </div>
+            `;
+        }
+
+        function initAppCatalogs() {
+            document.getElementById('grid-shop1').innerHTML = shop1Products.map(p => generateProductCardHTML(p)).join('');
+            document.getElementById('grid-shop2').innerHTML = shop2Products.map(p => generateProductCardHTML(p)).join('');
+        }
+
+        // WISHLIST LOGIC (With Rose Gold Glitter Trigger)
+        function handleWishlistProcess(btn, id, name, price, img) {
+            const targetIcon = btn.querySelector('i');
+            targetIcon.classList.add('glitter-active');
+            setTimeout(() => targetIcon.classList.remove('glitter-active'), 600);
+
+            const checkedIdx = wishlist.findIndex(item => item.id === id);
+            if (checkedIdx === -1) {
+                wishlist.push({ id, name, price, img });
+                targetIcon.className = "fa-solid fa-heart text-[#D48F7B]";
+            } else {
+                wishlist.splice(checkedIdx, 1);
+                targetIcon.className = "fa-regular fa-heart text-gray-300";
+            }
+            refreshWishlistDOM();
+        }
+
+        function refreshWishlistDOM() {
+            const listContainer = document.getElementById('wishlist-items-container');
+            const elementBadge = document.getElementById('wishlist-count');
+            
+            elementBadge.innerText = wishlist.length;
+            elementBadge.classList.toggle('hidden', wishlist.length === 0);
+
+            if (wishlist.length === 0) {
+                listContainer.innerHTML = `<p class="text-gray-400 text-xs tracking-wider text-center py-12">Your selection list is empty.</p>`;
+                return;
+            }
+
+            listContainer.innerHTML = wishlist.map(item => `
+                <div class="flex items-center space-x-4 border-b border-gray-100 pb-3">
+                    <img src="${item.img}" class="w-14 h-14 object-cover rounded-xs">
+                    <div class="flex-grow">
+                        <h4 class="text-xs font-bold text-gray-900 tracking-wide">${item.name}</h4>
+                        <p class="text-xs font-medium text-gray-500">$${item.price.toFixed(2)}</p>
+                    </div>
+                    <button onclick="removeWishlistItem(${item.id})" class="text-gray-300 hover:text-red-500 transition px-2"><i class="fa-solid fa-trash-can text-xs"></i></button>
+                </div>
+            `).join('');
+        }
+
+        function removeWishlistItem(id) {
+            wishlist = wishlist.filter(item => item.id !== id);
+            refreshWishlistDOM();
+            initAppCatalogs();
+        }
+
+        // CART LOGIC
+        function handleCartProcess(id, name, price, img) {
+            const insideItem = cart.find(item => item.id === id);
+            if (insideItem) {
+                insideItem.quantity += 1;
+            } else {
+                cart.push({ id, name, price, img, quantity: 1 });
+            }
+            refreshCartDOM();
+            toggleAppDrawer('cart-modal');
+        }
+
+        function refreshCartDOM() {
+            const outerContainer = document.getElementById('cart-items-container');
+            const nodeBadge = document.getElementById('cart-count');
+            const textTotal = document.getElementById('cart-total-price');
+            
+            let computeQty = cart.reduce((total, object) => total + object.quantity, 0);
+            let computePrice = cart.reduce((total, object) => total + (object.price * object.quantity), 0);
+
+            nodeBadge.innerText = computeQty;
+            nodeBadge.classList.toggle('hidden', computeQty === 0);
+            textTotal.innerText = `$${computePrice.toFixed(2)}`;
+
+            if (cart.length === 0) {
+                outerContainer.innerHTML = `<p class="text-gray-400 text-xs tracking-wider text-center py-12">Your shopping bag is empty.</p>`;
+                return;
+            }
+
+            outerContainer.innerHTML = cart.map(item => `
+                <div class="flex items-center space-x-4 border-b border-gray-100 pb-3">
+                    <img src="${item.img}" class="w-14 h-14 object-cover rounded-xs">
+                    <div class="flex-grow">
+                        <h4 class="text-xs font-bold text-gray-900 tracking-wide">${item.name}</h4>
+                        <p class="text-xs font-medium text-gray-500">$${item.price.toFixed(2)} × ${item.quantity}</p>
+                    </div>
+                    <button onclick="removeCartItem(${item.id})" class="text-gray-300 hover:text-red-500 transition px-2"><i class="fa-solid fa-trash-can text-xs"></i></button>
+                </div>
+            `).join('');
+        }
+
+        function removeCartItem(id) {
+            cart = cart.filter(item => item.id !== id);
+            refreshCartDOM();
+        }
+
+        // Initialize App
+        initAppCatalogs();
+    </script>
+</body>
+</html>
